@@ -1,0 +1,1 @@
+exam.zip/sample.txt:$pkzip$1*1*2*0*33*28*1ef1815*0*44*8*33*5a90*7136ac92e9e56ebbb1b379e58f4d02ff7ffd41b79446261072533f6d095f2034385044a242479665fb4e974bb71297a608e52b*$/pkzip$:sample.txt:exam.zip::exam.zip
