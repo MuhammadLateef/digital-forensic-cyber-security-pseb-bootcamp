@@ -2,7 +2,6 @@
 
 ## Contents
 
-- `lab_report.docx` — final, polished report (submit this one; opens in Microsoft Word / Google Docs).
 - `lab_report.pdf` — PDF render of the same report, for quick viewing/printing.
 - `screenshots/` — every terminal/browser/Wireshark screenshot used as a figure in the report, extracted at full resolution from the original source files and named to match the task they illustrate (see mapping below).
 
