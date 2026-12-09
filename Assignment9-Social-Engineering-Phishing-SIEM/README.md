@@ -1,0 +1,133 @@
+# Social Engineering, Phishing, and SIEM — Lab Assignment
+
+**Trainee:** Muhammad Latif
+**Trainee ID:** TRN-2026-000445
+**Cohort:** PSEB-CYBER-ISB-02
+**Programme:** Digital Forensic & Cyber Security
+**Instructor:** Waseeb Khan
+**Submission Date:** 11-12-2026
+
+---
+
+## 1. Project Overview
+
+This repository contains the practical work completed for the **Social Engineering, Phishing, and SIEM** lab. The assignment is organised into **Part A — Social Engineering**, which is further broken down into four individual practicals (A1–A4). Each practical focuses on a different social engineering attack technique, documented with step-by-step procedures, command explanations, screenshot evidence, and a full academic write-up.
+
+> **Status:** Practical **A1 (Phishing)** is complete and fully documented in this repository. Practicals **A2, A3, and A4 are pending** and will be added in their own folders, following the same structure, once completed.
+
+All practical work in this repository was carried out in a **local, isolated lab environment** (Kali Linux, loopback address `127.0.0.1` only). No real websites, third-party services, or real user data were involved at any point.
+
+---
+
+## 2. Objectives
+
+- Understand social engineering as an attack category and phishing as its most common technique.
+- Gain hands-on experience with the **Social-Engineer Toolkit (SET)**, specifically its Website Attack Vectors and Credential Harvester modules.
+- Build and safely demonstrate a phishing-style landing page and a credential-capture mechanism, entirely within a controlled local environment.
+- Practise responsible, ethical handling of "captured" data (no real credentials are ever stored).
+- Document each practical to a professional, university-submission standard.
+
+---
+
+## 3. Tools Used
+
+| Tool / Technology | Purpose |
+|---|---|
+| **Kali Linux** | Base operating system for all practicals |
+| **Social-Engineer Toolkit (SET) v8.1.3** | Framework used to explore and configure social engineering attack vectors |
+| **GNU nano 9.0** | Text editor used to write the HTML landing page and the Python capture script |
+| **Python 3 (`http.server`)** | Built-in web server used to preview the landing page |
+| **Python 3 (custom script)** | Lightweight custom server used to safely capture and display submitted form data |
+| **Mozilla Firefox** | Browser used to view and submit the simulated phishing page |
+
+---
+
+## 4. Requirements / Environment
+
+- Kali Linux (or any Debian-based distribution with SET installed)
+- `setoolkit` package installed (`sudo apt install set` or pre-installed on Kali)
+- Python 3.x
+- A terminal with `sudo` privileges
+- A web browser (Firefox recommended, as used in this lab)
+- No internet access or external targets are required — every practical in this repository runs entirely on `127.0.0.1`
+
+---
+
+## 5. Folder Structure
+
+```
+Assignment-Social-Engineering-Phishing-SIEM/
+│
+├── README.md                              # This file
+│
+└── Part-A-Social-Engineering/
+    │
+    ├── A1-Phishing/                        # ✅ Complete
+    │   ├── A1-Phishing-Report.docx          # Full academic report for Practical A1
+    │   └── screenshots/                     # Original evidence screenshots (renamed/numbered)
+    │       ├── Figure-01-SET-installation-check.png
+    │       ├── Figure-02-SET-main-menu.png
+    │       ├── Figure-03-website-attack-vectors-menu.png
+    │       ├── Figure-04-credential-harvester-import-options.png
+    │       ├── Figure-05-ip-and-clone-path-prompt.png
+    │       ├── Figure-06-folder-and-index-html-creation.png
+    │       ├── Figure-07-index-html-source-code.png
+    │       ├── Figure-08-python-http-server-preview.png
+    │       ├── Figure-09-cyber-training-portal-preview.png
+    │       ├── Figure-10-server-py-capture-script.png
+    │       ├── Figure-11-running-local-training-server.png
+    │       ├── Figure-12-phishing-page-ready-for-submission.png
+    │       ├── Figure-13-training-submission-response.png
+    │       └── Figure-14-post-request-terminal-evidence.png
+    │
+    ├── A2-Pending/                          # ⏳ To be added
+    ├── A3-Pending/                          # ⏳ To be added
+    └── A4-Pending/                          # ⏳ To be added
+```
+
+---
+
+## 6. Practical A1 — Phishing (Credential Harvester via SEToolkit)
+
+### 6.1 Summary of Steps
+
+1. **Verified SEToolkit installation** using `command -v setoolkit` and `dpkg -s set`.
+2. **Launched SET** with `sudo setoolkit` and viewed the main menu.
+3. Selected **`2) Website Attack Vectors`**, then **`3) Credential Harvester Attack Method`**.
+4. Chose **`3) Custom Import`** to serve a locally prepared page instead of cloning a real site.
+5. Configured the harvester with POST-back IP `127.0.0.1`.
+6. Created a project folder (`~/cyber-training-portal`) and wrote a training-themed phishing landing page (`index.html`) using `nano`.
+7. Previewed the page using Python's built-in `http.server` module.
+8. Wrote a **custom Python capture server** (`server.py`) that logs the submitted username but **deliberately redacts and never stores the password**.
+9. Ran the custom server, opened the page in Firefox, and submitted the demo form.
+10. Captured terminal evidence showing the received `POST` request, the logged username, and the confirmation that no password was stored.
+
+Full explanations, command-by-command breakdowns, and all 14 numbered figures are provided in [`Part-A-Social-Engineering/A1-Phishing/A1-Phishing-Report.docx`](./Part-A-Social-Engineering/A1-Phishing/A1-Phishing-Report.docx).
+
+### 6.2 Results
+
+- SET was successfully installed, launched, and navigated through to the Credential Harvester configuration.
+- A working phishing-style landing page was built and rendered correctly in the browser.
+- A simulated victim submission was correctly received and parsed server-side (`Username field: demo_student`).
+- The password field was **never logged or stored**, confirmed both in the browser response ("Training submission received. No password was stored.") and the server terminal log ("Password field: [REDACTED]").
+
+### 6.3 Ethical Note
+
+This practical was conducted entirely on the local loopback interface with clearly labelled dummy data. The custom capture server was intentionally written to discard password input, demonstrating that the same technique used maliciously in real phishing attacks can — and should — be handled responsibly in an educational context. These techniques must never be used against real people, real websites, or outside an authorised lab/academic setting.
+
+---
+
+## 7. Conclusion
+
+Practical A1 demonstrates a complete, end-to-end walkthrough of a basic phishing/credential-harvesting attack using the Social-Engineer Toolkit, combined with a custom-built, privacy-conscious capture server. It highlights both the attacker's perspective (how SET structures and automates this kind of attack) and a defensive/ethical perspective (how easily such attacks succeed, and why safeguards such as user awareness, URL verification, and multi-factor authentication are essential defences).
+
+Practicals A2, A3, and A4 are pending and will extend this repository with further social engineering techniques, following the same documentation standard established in A1.
+
+---
+
+## 8. References
+
+- TrustedSec, *The Social-Engineer Toolkit (SET)*, GitHub: https://github.com/trustedsec/social-engineer-toolkit
+- OWASP Foundation, *Phishing*: https://owasp.org/www-community/attacks/Phishing
+- Python Software Foundation, *http.server — HTTP servers*: https://docs.python.org/3/library/http.server.html
+- Kali Linux Tools Documentation, *setoolkit*: https://www.kali.org/tools/social-engineer-toolkit/
