@@ -1,4 +1,4 @@
-# Social Engineering, Phishing, and SIEM — Lab Assignment
+# Social Engineering, SIEM — Lab Assignment
 
 **Trainee:** Muhammad Latif
 **Trainee ID:** TRN-2026-000445
@@ -6,14 +6,13 @@
 **Programme:** Digital Forensic & Cyber Security
 **Instructor:** Waseeb Khan
 **Submission Date:** 11-12-2026
-
 ---
 
 ## 1. Project Overview
 
 This repository contains the practical work completed for the **Social Engineering, Phishing, and SIEM** lab. The assignment is organised into **Part A — Social Engineering**, which is further broken down into four individual practicals (A1–A4). Each practical focuses on a different social engineering attack technique, documented with step-by-step procedures, command explanations, screenshot evidence, and a full academic write-up.
 
-> **Status:** Practical **A1 (Phishing)** is complete and fully documented in this repository. Practicals **A2, A3, and A4 are pending** and will be added in their own folders, following the same structure, once completed.
+> **Status:** Practicals **A1 (Phishing)** and **A2 (Location Tracking)** are complete and fully documented in this repository. Practicals **A3 and A4 are pending** and will be added in their own folders, following the same structure, once completed.
 
 All practical work in this repository was carried out in a **local, isolated lab environment** (Kali Linux, loopback address `127.0.0.1` only). No real websites, third-party services, or real user data were involved at any point.
 
@@ -25,6 +24,7 @@ All practical work in this repository was carried out in a **local, isolated lab
 - Gain hands-on experience with the **Social-Engineer Toolkit (SET)**, specifically its Website Attack Vectors and Credential Harvester modules.
 - Build and safely demonstrate a phishing-style landing page and a credential-capture mechanism, entirely within a controlled local environment.
 - Practise responsible, ethical handling of "captured" data (no real credentials are ever stored).
+- Explore geolocation-based social engineering using **Seeker** and a public tunnel (**ngrok**), and understand the device/location data a target can unknowingly expose.
 - Document each practical to a professional, university-submission standard.
 
 ---
@@ -39,6 +39,9 @@ All practical work in this repository was carried out in a **local, isolated lab
 | **Python 3 (`http.server`)** | Built-in web server used to preview the landing page |
 | **Python 3 (custom script)** | Lightweight custom server used to safely capture and display submitted form data |
 | **Mozilla Firefox** | Browser used to view and submit the simulated phishing page |
+| **Seeker v1.3.1** | (A2) Serves a decoy page and captures browser geolocation + device fingerprint |
+| **ngrok** | (A2) Exposes the local Seeker server through a temporary public HTTPS tunnel |
+| **Git** | (A2) Used to clone the Seeker toolkit from GitHub |
 
 ---
 
@@ -49,7 +52,8 @@ All practical work in this repository was carried out in a **local, isolated lab
 - Python 3.x
 - A terminal with `sudo` privileges
 - A web browser (Firefox recommended, as used in this lab)
-- No internet access or external targets are required — every practical in this repository runs entirely on `127.0.0.1`
+- For A1: no internet access or external targets are required — it runs entirely on `127.0.0.1`
+- For A2: internet access is required (to install Seeker/ngrok and establish the ngrok tunnel), plus a free ngrok account and personal authtoken
 
 ---
 
@@ -80,7 +84,25 @@ Assignment-Social-Engineering-Phishing-SIEM/
     │       ├── Figure-13-training-submission-response.png
     │       └── Figure-14-post-request-terminal-evidence.png
     │
-    ├── A2-Pending/                          # ⏳ To be added
+    ├── A2-Location-Tracking/                # ✅ Complete
+    │   ├── README.md                        # Dedicated README for Practical A2
+    │   ├── A2-Location-Tracking-Report.docx  # Full academic report for Practical A2 (as provided)
+    │   └── screenshots/                     # Evidence screenshots (Figures 1–14)
+    │       ├── Figure-01-kali-environment-check.png
+    │       ├── Figure-02-seeker-clone-and-install.png
+    │       ├── Figure-03-seeker-template-menu.png
+    │       ├── Figure-04-google-drive-template-php-server.png
+    │       ├── Figure-05-searching-ngrok-website.png
+    │       ├── Figure-06-ngrok-quickstart-linux-download.png
+    │       ├── Figure-07-ngrok-archive-extracted.png
+    │       ├── Figure-08-ngrok-authtoken-registered-masked.png   # redacted copy
+    │       ├── Figure-09-ngrok-tunnel-online.png                 # redacted copy
+    │       ├── Figure-10-ngrok-warning-interstitial.jpg
+    │       ├── Figure-11-decoy-google-drive-access-denied.jpg
+    │       ├── Figure-12-geolocation-permission-prompt.jpg
+    │       ├── Figure-13-seeker-terminal-output-coordinates.png
+    │       └── Figure-14-coordinates-on-google-maps.png
+    │
     ├── A3-Pending/                          # ⏳ To be added
     └── A4-Pending/                          # ⏳ To be added
 ```
@@ -117,17 +139,50 @@ This practical was conducted entirely on the local loopback interface with clear
 
 ---
 
-## 7. Conclusion
+## 7. Practical A2 — Location Tracking (Geolocation Capture via Seeker + ngrok)
 
-Practical A1 demonstrates a complete, end-to-end walkthrough of a basic phishing/credential-harvesting attack using the Social-Engineer Toolkit, combined with a custom-built, privacy-conscious capture server. It highlights both the attacker's perspective (how SET structures and automates this kind of attack) and a defensive/ethical perspective (how easily such attacks succeed, and why safeguards such as user awareness, URL verification, and multi-factor authentication are essential defences).
+### 7.1 Summary of Steps
 
-Practicals A2, A3, and A4 are pending and will extend this repository with further social engineering techniques, following the same documentation standard established in A1.
+1. **Verified the Kali environment** (`ip -br addr`, `command -v seeker`, `git --version`, `python3 --version`) and confirmed Seeker was not yet installed.
+2. **Installed Seeker** by cloning its GitHub repository and running `install.sh`.
+3. **Launched Seeker** and selected the **Google Drive** decoy template, which started a local PHP server on port 8080.
+4. **Installed and configured ngrok** (downloaded the Linux agent, extracted it, registered a personal authtoken).
+5. **Started the ngrok tunnel** (`ngrok http 8080`), producing a public HTTPS URL forwarding to the local Seeker server.
+6. **Opened the link in a second ("target") browser session**, which passed through ngrok's warning interstitial before reaching the decoy "Google Drive — Access Denied" page.
+7. The browser's **geolocation permission prompt** appeared; on clicking **Allow**, Seeker captured GPS coordinates and a full device fingerprint.
+8. The captured coordinates were plotted on **Google Maps**, resolving to a street-level location (±35 m) in Islamabad, Pakistan.
+
+Full explanations, command-by-command breakdowns, the "Why This Works" analysis, and defensive recommendations are provided in [`Part-A-Social-Engineering/A2-Location-Tracking/A2-Location-Tracking-Report.docx`](./Part-A-Social-Engineering/A2-Location-Tracking/A2-Location-Tracking-Report.docx) and its dedicated [`README.md`](./Part-A-Social-Engineering/A2-Location-Tracking/README.md).
+
+### 7.2 Results
+
+- Seeker and ngrok were successfully installed, configured, and chained together to expose a local decoy page publicly.
+- A simulated target granted location access, and Seeker captured precise GPS coordinates (accuracy ≈ 35 m) together with a device fingerprint (OS, CPU, RAM, browser, public IP).
+- Device-fingerprint data was shown to be captured **even independently** of the location permission decision.
+
+### 7.3 Important Security Note
+
+The original A2 evidence screenshots contained a **live ngrok authtoken** and the trainee's **real account email address**. These have been **redacted in the `screenshots/` copies** in this repository (see Figures 8 and 9), but the original `.docx` report still contains the unredacted values, as it was left unmodified per instructions. **It is strongly recommended that the ngrok authtoken be rotated/revoked** before this report is shared or submitted more widely. See the A2 README's "Security Note" section for full details.
 
 ---
 
-## 8. References
+## 8. Conclusion
 
+Together, Practicals A1 and A2 demonstrate two distinct but related social engineering techniques: **credential harvesting** through a fake login form (A1), and **geolocation/device-fingerprint capture** through a fake file-sharing page combined with a public tunnel (A2). Both exercises highlight the attacker's perspective (how purpose-built and off-the-shelf tools automate these attacks) and a defensive/ethical perspective (why user awareness, permission hygiene, URL verification, and credential/token hygiene are essential defences).
+
+Practicals A3 and A4 are pending and will extend this repository with further social engineering techniques, following the same documentation standard established in A1 and A2.
+
+---
+
+## 9. References
+
+**A1 — Phishing:**
 - TrustedSec, *The Social-Engineer Toolkit (SET)*, GitHub: https://github.com/trustedsec/social-engineer-toolkit
 - OWASP Foundation, *Phishing*: https://owasp.org/www-community/attacks/Phishing
 - Python Software Foundation, *http.server — HTTP servers*: https://docs.python.org/3/library/http.server.html
 - Kali Linux Tools Documentation, *setoolkit*: https://www.kali.org/tools/social-engineer-toolkit/
+
+**A2 — Location Tracking:**
+- thewhiteh4t, *Seeker*, GitHub: https://github.com/thewhiteh4t/seeker
+- ngrok Inc., *ngrok documentation*: https://ngrok.com/docs
+- MDN Web Docs, *Geolocation API*: https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API
