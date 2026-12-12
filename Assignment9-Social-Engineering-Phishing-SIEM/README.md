@@ -13,7 +13,7 @@
 
 This repository contains the practical work completed for the **Social Engineering, Phishing, and SIEM** lab. The assignment is organised into **Part A — Social Engineering**, which is further broken down into four individual practicals (A1–A4). Each practical focuses on a different social engineering attack technique, documented with step-by-step procedures, command explanations, screenshot evidence, and a full academic write-up.
 
-> **Status:** Practicals **A1 (Phishing)**, **A2 (Location Tracking)**, and **A3 (Email Spoofing and Analysis)** are complete and fully documented in this repository. Practical **A4 is pending** and will be added in its own folder, following the same structure, once completed.
+> **Status:** All four practicals — **A1 (Phishing)**, **A2 (Location Tracking)**, **A3 (Email Spoofing and Analysis)**, and **A4 (SIEM Evidence)** — are complete and fully documented in this repository. **Part A of the assignment is now finished.**
 
 All practical work in this repository was carried out in a **local, isolated lab environment** (Kali Linux, loopback address `127.0.0.1` only). No real websites, third-party services, or real user data were involved at any point.
 
@@ -27,6 +27,7 @@ All practical work in this repository was carried out in a **local, isolated lab
 - Practise responsible, ethical handling of "captured" data (no real credentials are ever stored).
 - Explore geolocation-based social engineering using **Seeker** and a public tunnel (**ngrok**), and understand the device/location data a target can unknowingly expose.
 - Understand **email display-name spoofing** and how it survives SPF, DKIM, and DMARC authentication checks.
+- Switch to the defender's perspective using **Wazuh** (SIEM/XDR): verify File Integrity Monitoring (FIM) and run a Security Configuration Assessment (SCA) against the CIS benchmark.
 - Document each practical to a professional, university-submission standard.
 
 ---
@@ -47,6 +48,9 @@ All practical work in this repository was carried out in a **local, isolated lab
 | **Gmail Settings (Accounts and Import)** | (A3) Used to change the outgoing display name ("Send mail as") |
 | **Gmail "Show Original"** | (A3) Reveals full message headers and the SPF/DKIM/DMARC authentication summary |
 | **SPF / DKIM / DMARC** | (A3) Industry-standard email authentication mechanisms being tested |
+| **Wazuh (Manager, Indexer, Dashboard)** | (A4) Open-source SIEM/XDR platform used for File Integrity Monitoring and Security Configuration Assessment |
+| **Wazuh API / DevTools console** | (A4) Used to query SCA scan results and individual check results directly |
+| **CIS Distribution Independent Linux Benchmark** | (A4) The hardening benchmark the host was audited against |
 
 ---
 
@@ -60,6 +64,7 @@ All practical work in this repository was carried out in a **local, isolated lab
 - For A1: no internet access or external targets are required — it runs entirely on `127.0.0.1`
 - For A2: internet access is required (to install Seeker/ngrok and establish the ngrok tunnel), plus a free ngrok account and personal authtoken
 - For A3: two Gmail accounts (one to send from, one to receive) — no external tools required, the entire test runs through Gmail's own web interface
+- For A4: a working Wazuh deployment (manager + indexer + dashboard) and `sudo` access on the monitored host — no internet access or external targets required
 
 ---
 
@@ -122,7 +127,35 @@ Assignment-Social-Engineering-Phishing-SIEM/
     │       ├── Figure-07-original-message-spf-dkim-dmarc.png
     │       └── Figure-08-raw-authentication-results-header.png
     │
-    └── A4-Pending/                          # ⏳ To be added
+    └── A4-SIEM-Evidence/                    # ✅ Complete
+        ├── README.md                        # Dedicated README for Practical A4
+        ├── A4-SIEM-Evidence-Report.docx      # Full academic report for Practical A4
+        └── screenshots/                     # Evidence screenshots (Figures 1–24)
+            ├── Figure-01-os-release-and-manager-status.png
+            ├── Figure-02-wazuh-dashboard-service-status.png
+            ├── Figure-03-wazuh-indexer-service-status.png
+            ├── Figure-04a-wazuh-login-page-loading.png
+            ├── Figure-04b-wazuh-login-form.png
+            ├── Figure-05-wazuh-dashboard-overview.png
+            ├── Figure-06-syscheck-fim-configuration.png
+            ├── Figure-07-sca-configuration.png
+            ├── Figure-08-ossec-log-initial-check.png
+            ├── Figure-09-test-directory-created.png
+            ├── Figure-10-config-backup-created-and-verified.png
+            ├── Figure-11-nano-adding-fim-directory.png
+            ├── Figure-12-verify-fim-directory-entry.png
+            ├── Figure-13-restart-and-status-wazuh-manager.png
+            ├── Figure-14-fim-realtime-startup-log.png
+            ├── Figure-15-alert-file-added-rule-554.png
+            ├── Figure-16-alert-file-modified-rule-550.png
+            ├── Figure-17-alert-file-deleted-rule-553.png
+            ├── Figure-18-sca-overall-score-api-response.png
+            ├── Figure-19-sca-failed-check-36001-freevxfs.png
+            ├── Figure-20-sca-failed-check-36002-jffs2.png
+            ├── Figure-21-sca-failed-check-36003-hfs.png
+            ├── Figure-22-sca-failed-check-36004-hfsplus.png
+            ├── Figure-23-sca-failed-check-36005-squashfs.png
+            └── Figure-24-sca-checks-collapsed-json-tree.png
 ```
 
 ---
@@ -216,15 +249,47 @@ Both the sending and receiving mailboxes belonged to the trainee personally, and
 
 ---
 
-## 9. Conclusion
+## 9. Practical A4 — SIEM Evidence Collection with Wazuh (FIM and SCA)
 
-Together, Practicals A1–A3 demonstrate three distinct but related social engineering techniques: **credential harvesting** through a fake login form (A1), **geolocation/device-fingerprint capture** through a fake file-sharing page combined with a public tunnel (A2), and **email display-name spoofing** that passes SPF/DKIM/DMARC despite a misleading sender name (A3). Each exercise highlights both the attacker's perspective (how easily these techniques are executed with freely available tools or built-in mail features) and a defensive/ethical perspective — user awareness, permission hygiene, URL verification, credential/token hygiene, and never trusting a display name alone are all essential defences reinforced across these labs.
+This practical switches to the **defender's perspective**, using Wazuh (an open-source SIEM/XDR platform) already deployed on the Kali host.
 
-Practical A4 is pending and will extend this repository with a further social engineering technique, following the same documentation standard established in A1–A3.
+### 9.1 Summary of Steps
+
+1. **Verified the existing Wazuh deployment** — confirmed the OS (Kali 2026.2) and that `wazuh-manager`, `wazuh-dashboard`, and `wazuh-indexer` were all active, then logged into the Wazuh web dashboard.
+2. **Reviewed the existing FIM and SCA configuration** in `/var/ossec/etc/ossec.conf`.
+3. **Created a dedicated test directory** (`/home/kali/assig9-fim-lab`) and backed up the Wazuh configuration before editing it.
+4. **Added a new real-time FIM directory entry**, verified it, and restarted `wazuh-manager`.
+5. **Triggered and confirmed three FIM events**: file added (Rule 554), file modified (Rule 550), and file deleted (Rule 553) — all detected in real time with full hash evidence.
+6. **Queried the Wazuh API** for an overall SCA score (46%, 84 passed / 97 failed / 9 invalid out of 190 checks against the CIS Distribution Independent Linux Benchmark) and inspected five individual failed checks (unused legacy filesystem drivers).
+
+Full command-by-command detail and all 24 numbered figures are provided in [`Part-A-Social-Engineering/A4-SIEM-Evidence/A4-SIEM-Evidence-Report.docx`](./Part-A-Social-Engineering/A4-SIEM-Evidence/A4-SIEM-Evidence-Report.docx) and its dedicated [`README.md`](./Part-A-Social-Engineering/A4-SIEM-Evidence/README.md).
+
+### 9.2 Results
+
+| FIM Event | Rule ID | Severity |
+|---|---|---|
+| File added | 554 | Level 5 |
+| File modified | 550 | Level 7 |
+| File deleted | 553 | Level 7 |
+
+- All three FIM events were correctly detected in real time on the local agent.
+- SCA produced a quantifiable compliance score (46%) with specific, remediable findings.
+
+### 9.3 Ethical Note
+
+All activity was performed on the trainee's own, authorised Kali lab host, using a dedicated, disposable test directory. A configuration backup was taken before any edit. This practical demonstrates defensive monitoring only — it does not attack, deceive, or collect data from any other person or system.
 
 ---
 
-## 10. References
+## 10. Conclusion
+
+Together, these four practicals span both sides of a security engagement. Practicals A1–A3 demonstrate attacker-side social engineering techniques: **credential harvesting** through a fake login form (A1), **geolocation/device-fingerprint capture** through a fake file-sharing page combined with a public tunnel (A2), and **email display-name spoofing** that passes SPF/DKIM/DMARC despite a misleading sender name (A3). Practical A4 then switches to the defender's side, using a SIEM platform (Wazuh) to demonstrate **real-time file integrity monitoring** and **configuration-hardening assessment**. Taken together, the four practicals reinforce a consistent lesson: the techniques attackers use are often simple and accessible, which is exactly why layered defences — user awareness, permission hygiene, URL verification, credential/token hygiene, never trusting a display name alone, and continuous monitoring/auditing via a SIEM — are all necessary, complementary parts of a real security posture.
+
+This completes **Part A** of the assignment.
+
+---
+
+## 11. References
 
 **A1 — Phishing:**
 - TrustedSec, *The Social-Engineer Toolkit (SET)*, GitHub: https://github.com/trustedsec/social-engineer-toolkit
@@ -243,3 +308,9 @@ Practical A4 is pending and will extend this repository with a further social en
 - dmarc.org, *DMARC Overview*: https://dmarc.org/overview/
 - IETF, RFC 7208 (SPF): https://datatracker.ietf.org/doc/html/rfc7208
 - IETF, RFC 6376 (DKIM): https://datatracker.ietf.org/doc/html/rfc6376
+
+**A4 — SIEM Evidence:**
+- Wazuh Inc., *Wazuh Documentation — File Integrity Monitoring*: https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html
+- Wazuh Inc., *Wazuh Documentation — Security Configuration Assessment*: https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/index.html
+- Wazuh Inc., *Wazuh API Reference*: https://documentation.wazuh.com/current/user-manual/api/reference.html
+- Center for Internet Security (CIS), *CIS Benchmarks*: https://www.cisecurity.org/cis-benchmarks/
