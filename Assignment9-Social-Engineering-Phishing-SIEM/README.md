@@ -1,4 +1,4 @@
-# Social Engineering, SIEM — Lab Assignment
+# Social Engineering, Phishing, and SIEM — Lab Assignment
 
 **Trainee:** Muhammad Latif
 **Trainee ID:** TRN-2026-000445
@@ -6,13 +6,14 @@
 **Programme:** Digital Forensic & Cyber Security
 **Instructor:** Waseeb Khan
 **Submission Date:** 11-12-2026
+
 ---
 
 ## 1. Project Overview
 
 This repository contains the practical work completed for the **Social Engineering, Phishing, and SIEM** lab. The assignment is organised into **Part A — Social Engineering**, which is further broken down into four individual practicals (A1–A4). Each practical focuses on a different social engineering attack technique, documented with step-by-step procedures, command explanations, screenshot evidence, and a full academic write-up.
 
-> **Status:** Practicals **A1 (Phishing)** and **A2 (Location Tracking)** are complete and fully documented in this repository. Practicals **A3 and A4 are pending** and will be added in their own folders, following the same structure, once completed.
+> **Status:** Practicals **A1 (Phishing)**, **A2 (Location Tracking)**, and **A3 (Email Spoofing and Analysis)** are complete and fully documented in this repository. Practical **A4 is pending** and will be added in its own folder, following the same structure, once completed.
 
 All practical work in this repository was carried out in a **local, isolated lab environment** (Kali Linux, loopback address `127.0.0.1` only). No real websites, third-party services, or real user data were involved at any point.
 
@@ -25,6 +26,7 @@ All practical work in this repository was carried out in a **local, isolated lab
 - Build and safely demonstrate a phishing-style landing page and a credential-capture mechanism, entirely within a controlled local environment.
 - Practise responsible, ethical handling of "captured" data (no real credentials are ever stored).
 - Explore geolocation-based social engineering using **Seeker** and a public tunnel (**ngrok**), and understand the device/location data a target can unknowingly expose.
+- Understand **email display-name spoofing** and how it survives SPF, DKIM, and DMARC authentication checks.
 - Document each practical to a professional, university-submission standard.
 
 ---
@@ -42,6 +44,9 @@ All practical work in this repository was carried out in a **local, isolated lab
 | **Seeker v1.3.1** | (A2) Serves a decoy page and captures browser geolocation + device fingerprint |
 | **ngrok** | (A2) Exposes the local Seeker server through a temporary public HTTPS tunnel |
 | **Git** | (A2) Used to clone the Seeker toolkit from GitHub |
+| **Gmail Settings (Accounts and Import)** | (A3) Used to change the outgoing display name ("Send mail as") |
+| **Gmail "Show Original"** | (A3) Reveals full message headers and the SPF/DKIM/DMARC authentication summary |
+| **SPF / DKIM / DMARC** | (A3) Industry-standard email authentication mechanisms being tested |
 
 ---
 
@@ -54,6 +59,7 @@ All practical work in this repository was carried out in a **local, isolated lab
 - A web browser (Firefox recommended, as used in this lab)
 - For A1: no internet access or external targets are required — it runs entirely on `127.0.0.1`
 - For A2: internet access is required (to install Seeker/ngrok and establish the ngrok tunnel), plus a free ngrok account and personal authtoken
+- For A3: two Gmail accounts (one to send from, one to receive) — no external tools required, the entire test runs through Gmail's own web interface
 
 ---
 
@@ -103,7 +109,19 @@ Assignment-Social-Engineering-Phishing-SIEM/
     │       ├── Figure-13-seeker-terminal-output-coordinates.png
     │       └── Figure-14-coordinates-on-google-maps.png
     │
-    ├── A3-Pending/                          # ⏳ To be added
+    ├── A3-Email-Spoofing-and-Analysis/      # ✅ Complete
+    │   ├── README.md                        # Dedicated README for Practical A3
+    │   ├── A3-Email-Spoofing-and-Analysis-Report.docx  # Full academic report for Practical A3
+    │   └── screenshots/                     # Evidence screenshots (Figures 1–8)
+    │       ├── Figure-01-gmail-accounts-import-settings.png
+    │       ├── Figure-02-edit-display-name-dialog.png
+    │       ├── Figure-03-composing-test-email.png
+    │       ├── Figure-04-sent-folder-spoofed-name.png
+    │       ├── Figure-05-second-inbox-received-email.png
+    │       ├── Figure-06-show-original-menu.png
+    │       ├── Figure-07-original-message-spf-dkim-dmarc.png
+    │       └── Figure-08-raw-authentication-results-header.png
+    │
     └── A4-Pending/                          # ⏳ To be added
 ```
 
@@ -166,15 +184,47 @@ The original A2 evidence screenshots contained a **live ngrok authtoken** and th
 
 ---
 
-## 8. Conclusion
+## 8. Practical A3 — Email Spoofing and Authentication Analysis
 
-Together, Practicals A1 and A2 demonstrate two distinct but related social engineering techniques: **credential harvesting** through a fake login form (A1), and **geolocation/device-fingerprint capture** through a fake file-sharing page combined with a public tunnel (A2). Both exercises highlight the attacker's perspective (how purpose-built and off-the-shelf tools automate these attacks) and a defensive/ethical perspective (why user awareness, permission hygiene, URL verification, and credential/token hygiene are essential defences).
+### 8.1 Summary of Steps
 
-Practicals A3 and A4 are pending and will extend this repository with further social engineering techniques, following the same documentation standard established in A1 and A2.
+1. **Changed the Gmail display name** via Settings → Accounts and Import → Send mail as → edit info, setting the Name field to "IT Support Department" while leaving the real email address unchanged.
+2. **Composed and sent a test email** to a second, personal Gmail account, with a subject/body that openly disclosed the educational purpose of the test.
+3. **Confirmed the spoofed name** appeared correctly in the Sent folder.
+4. **Located the message** in the receiving inbox, displayed under the sender name "IT Support Department".
+5. Opened **"Show Original"** to access the full technical headers.
+6. **Reviewed the authentication summary** — SPF, DKIM and DMARC all returned **PASS**.
+7. **Examined the raw `Authentication-Results` header**, generated by Google's own receiving server.
+
+Full explanations, the complete technical reasoning for why display-name spoofing survives authentication, and all 8 numbered figures are provided in [`Part-A-Social-Engineering/A3-Email-Spoofing-and-Analysis/A3-Email-Spoofing-and-Analysis-Report.docx`](./Part-A-Social-Engineering/A3-Email-Spoofing-and-Analysis/A3-Email-Spoofing-and-Analysis-Report.docx) and its dedicated [`README.md`](./Part-A-Social-Engineering/A3-Email-Spoofing-and-Analysis/README.md).
+
+### 8.2 Results
+
+| Mechanism | Result |
+|---|---|
+| SPF | PASS |
+| DKIM | PASS |
+| DMARC | PASS |
+
+- The outgoing display name was successfully spoofed to "IT Support Department" while the real Gmail address remained unchanged.
+- All three authentication mechanisms passed, because SPF, DKIM, and DMARC validate the email **domain**, not the human-readable display name.
+- The `Authentication-Results` header was identified as the most reliable field for defenders, since it is generated by the receiving mail server rather than the sender.
+
+### 8.3 Ethical Note
+
+Both the sending and receiving mailboxes belonged to the trainee personally, and the test email's body openly disclosed its educational purpose. This was a controlled **display-name** spoofing demonstration using an authorised Gmail account — not an experiment forging an external domain or targeting a third party, which was intentionally out of scope.
 
 ---
 
-## 9. References
+## 9. Conclusion
+
+Together, Practicals A1–A3 demonstrate three distinct but related social engineering techniques: **credential harvesting** through a fake login form (A1), **geolocation/device-fingerprint capture** through a fake file-sharing page combined with a public tunnel (A2), and **email display-name spoofing** that passes SPF/DKIM/DMARC despite a misleading sender name (A3). Each exercise highlights both the attacker's perspective (how easily these techniques are executed with freely available tools or built-in mail features) and a defensive/ethical perspective — user awareness, permission hygiene, URL verification, credential/token hygiene, and never trusting a display name alone are all essential defences reinforced across these labs.
+
+Practical A4 is pending and will extend this repository with a further social engineering technique, following the same documentation standard established in A1–A3.
+
+---
+
+## 10. References
 
 **A1 — Phishing:**
 - TrustedSec, *The Social-Engineer Toolkit (SET)*, GitHub: https://github.com/trustedsec/social-engineer-toolkit
@@ -186,3 +236,10 @@ Practicals A3 and A4 are pending and will extend this repository with further so
 - thewhiteh4t, *Seeker*, GitHub: https://github.com/thewhiteh4t/seeker
 - ngrok Inc., *ngrok documentation*: https://ngrok.com/docs
 - MDN Web Docs, *Geolocation API*: https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API
+
+**A3 — Email Spoofing and Analysis:**
+- Google Workspace Admin Help, *Help prevent spoofing and phishing*: https://support.google.com/a/answer/2466580
+- Google Workspace Admin Help, *Check email authentication (SPF, DKIM, DMARC)*: https://support.google.com/a/answer/174124
+- dmarc.org, *DMARC Overview*: https://dmarc.org/overview/
+- IETF, RFC 7208 (SPF): https://datatracker.ietf.org/doc/html/rfc7208
+- IETF, RFC 6376 (DKIM): https://datatracker.ietf.org/doc/html/rfc6376
