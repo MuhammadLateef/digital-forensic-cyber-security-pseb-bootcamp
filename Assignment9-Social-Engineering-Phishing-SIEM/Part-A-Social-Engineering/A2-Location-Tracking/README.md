@@ -58,7 +58,7 @@ The local Seeker server was exposed to a second ("target") browser session using
 ```
 A2-Location-Tracking/
 ├── README.md                              # This file
-├── A2-Location-Tracking-Report.docx        # Full academic report (as submitted by the trainee)
+├── A2-Location-Tracking-Report.pdf        # Full academic report (as submitted by the trainee)
 └── screenshots/                            # Evidence screenshots (Figures 1–14)
     ├── Figure-01-kali-environment-check.png
     ├── Figure-02-seeker-clone-and-install.png
@@ -91,7 +91,7 @@ A2-Location-Tracking/
 9. On clicking **Allow**, Seeker captured the GPS coordinates and a full device fingerprint (OS, CPU, RAM, browser, public IP), logging the result to `results.csv`. *(Figure 13)*
 10. The captured coordinates were plotted on **Google Maps**, resolving to a street-level location (±35 m) in Islamabad, Pakistan. *(Figure 14)*
 
-For the full step-by-step write-up — including every command, detailed interpretation of each figure, the "Why This Works" analysis, and defensive recommendations — see **A2-Location-Tracking-Report.docx**.
+For the full step-by-step write-up — including every command, detailed interpretation of each figure, the "Why This Works" analysis, and defensive recommendations — see **A2-Location-Tracking-Report.pdf**.
 
 ---
 
@@ -120,7 +120,7 @@ The original screenshots captured during this practical contained two **live, pe
 - **Figure 8** showed the trainee's real **ngrok authtoken** in plain text.
 - **Figure 9** showed the trainee's real **ngrok account email address**.
 
-The report's own "Security Observations and Hygiene" section (Section 7) already flags both items and recommends they be treated as secrets. In the copies of Figures 8 and 9 placed in this `screenshots/` folder, **the token and email have been redacted (blacked out)** as a precaution, since this folder may be shared or submitted more widely. The original `.docx` report (`A2-Location-Tracking-Report.docx`) was left exactly as provided and **still contains the unredacted values**, per your instruction not to modify it — **it is strongly recommended that you rotate/revoke that ngrok authtoken from your ngrok dashboard** before this report is distributed or submitted anywhere beyond your instructor, and consider redacting the `.docx` copy as well if it will be shared further.
+The report's own "Security Observations and Hygiene" section (Section 7) already flags both items and recommends they be treated as secrets. In the copies of Figures 8 and 9 placed in this `screenshots/` folder, **the token and email have been redacted (blacked out)** as a precaution, since this folder may be shared or submitted more widely. The original `.pdf` report (`A2-Location-Tracking-Report.pdf`) was left exactly as provided and **still contains the unredacted values**, per your instruction not to modify it — **it is strongly recommended that you rotate/revoke that ngrok authtoken from your ngrok dashboard** before this report is distributed or submitted anywhere beyond your instructor, and consider redacting the `.pdf` copy as well if it will be shared further.
 
 ---
 

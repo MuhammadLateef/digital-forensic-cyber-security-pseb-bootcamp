@@ -105,7 +105,7 @@ A4-SIEM-Evidence/
 
 **Part D — Security Configuration Assessment (SCA):** queried `GET /sca/000?pretty=true` via the Wazuh API, retrieving an overall score of **46%** (84 passed / 97 failed / 9 invalid out of 190 checks) against the **CIS Distribution Independent Linux Benchmark v2.0.0**; inspected five individual failed checks (IDs 36001–36005), all related to disabling unused legacy filesystem drivers (FreeVXFS, JFFS2, HFS, HFSplus, SquashFS).
 
-For full command-by-command detail and explanations of every screenshot, see **A4-SIEM-Evidence-Report.docx**.
+For full command-by-command detail and explanations of every screenshot, see **A4-SIEM-Evidence-Report.pdf**.
 
 ---
 

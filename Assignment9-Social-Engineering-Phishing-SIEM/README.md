@@ -77,12 +77,12 @@ Assignment-Social-Engineering-Phishing-SIEM/
 │
 ├── A5-Countermeasures-Brief/               # ✅ Complete
 │   ├── README.md                           # Dedicated README for A5
-│   └── A5-Countermeasures-Brief.docx       # One-page brief covering all four techniques (A1–A4)
+│   └── A5-Countermeasures-Brief.pdf       # One-page brief covering all four techniques (A1–A4)
 │
 └── Part-A-Social-Engineering/
     │
     ├── A1-Phishing/                        # ✅ Complete
-    │   ├── A1-Phishing-Report.docx          # Full academic report for Practical A1
+    │   ├── A1-Phishing-Report.pdf          # Full academic report for Practical A1
     │   └── screenshots/                     # Original evidence screenshots (renamed/numbered)
     │       ├── Figure-01-SET-installation-check.png
     │       ├── Figure-02-SET-main-menu.png
@@ -101,7 +101,7 @@ Assignment-Social-Engineering-Phishing-SIEM/
     │
     ├── A2-Location-Tracking/                # ✅ Complete
     │   ├── README.md                        # Dedicated README for Practical A2
-    │   ├── A2-Location-Tracking-Report.docx  # Full academic report for Practical A2 (as provided)
+    │   ├── A2-Location-Tracking-Report.pdf  # Full academic report for Practical A2 (as provided)
     │   └── screenshots/                     # Evidence screenshots (Figures 1–14)
     │       ├── Figure-01-kali-environment-check.png
     │       ├── Figure-02-seeker-clone-and-install.png
@@ -120,7 +120,7 @@ Assignment-Social-Engineering-Phishing-SIEM/
     │
     ├── A3-Email-Spoofing-and-Analysis/      # ✅ Complete
     │   ├── README.md                        # Dedicated README for Practical A3
-    │   ├── A3-Email-Spoofing-and-Analysis-Report.docx  # Full academic report for Practical A3
+    │   ├── A3-Email-Spoofing-and-Analysis-Report.pdf  # Full academic report for Practical A3
     │   └── screenshots/                     # Evidence screenshots (Figures 1–8)
     │       ├── Figure-01-gmail-accounts-import-settings.png
     │       ├── Figure-02-edit-display-name-dialog.png
@@ -133,7 +133,7 @@ Assignment-Social-Engineering-Phishing-SIEM/
     │
     └── A4-SIEM-Evidence/                    # ✅ Complete
         ├── README.md                        # Dedicated README for Practical A4
-        ├── A4-SIEM-Evidence-Report.docx      # Full academic report for Practical A4
+        ├── A4-SIEM-Evidence-Report.pdf      # Full academic report for Practical A4
         └── screenshots/                     # Evidence screenshots (Figures 1–24)
             ├── Figure-01-os-release-and-manager-status.png
             ├── Figure-02-wazuh-dashboard-service-status.png
@@ -179,7 +179,7 @@ Assignment-Social-Engineering-Phishing-SIEM/
 9. Ran the custom server, opened the page in Firefox, and submitted the demo form.
 10. Captured terminal evidence showing the received `POST` request, the logged username, and the confirmation that no password was stored.
 
-Full explanations, command-by-command breakdowns, and all 14 numbered figures are provided in [`Part-A-Social-Engineering/A1-Phishing/A1-Phishing-Report.docx`](./Part-A-Social-Engineering/A1-Phishing/A1-Phishing-Report.docx).
+Full explanations, command-by-command breakdowns, and all 14 numbered figures are provided in [`Part-A-Social-Engineering/A1-Phishing/A1-Phishing-Report.pdf`](./Part-A-Social-Engineering/A1-Phishing/A1-Phishing-Report.pdf).
 
 ### 6.2 Results
 
@@ -207,7 +207,7 @@ This practical was conducted entirely on the local loopback interface with clear
 7. The browser's **geolocation permission prompt** appeared; on clicking **Allow**, Seeker captured GPS coordinates and a full device fingerprint.
 8. The captured coordinates were plotted on **Google Maps**, resolving to a street-level location (±35 m) in Islamabad, Pakistan.
 
-Full explanations, command-by-command breakdowns, the "Why This Works" analysis, and defensive recommendations are provided in [`Part-A-Social-Engineering/A2-Location-Tracking/A2-Location-Tracking-Report.docx`](./Part-A-Social-Engineering/A2-Location-Tracking/A2-Location-Tracking-Report.docx) and its dedicated [`README.md`](./Part-A-Social-Engineering/A2-Location-Tracking/README.md).
+Full explanations, command-by-command breakdowns, the "Why This Works" analysis, and defensive recommendations are provided in [`Part-A-Social-Engineering/A2-Location-Tracking/A2-Location-Tracking-Report.pdf`](./Part-A-Social-Engineering/A2-Location-Tracking/A2-Location-Tracking-Report.pdf) and its dedicated [`README.md`](./Part-A-Social-Engineering/A2-Location-Tracking/README.md).
 
 ### 7.2 Results
 
@@ -217,7 +217,7 @@ Full explanations, command-by-command breakdowns, the "Why This Works" analysis,
 
 ### 7.3 Important Security Note
 
-The original A2 evidence screenshots contained a **live ngrok authtoken** and the trainee's **real account email address**. These have been **redacted in the `screenshots/` copies** in this repository (see Figures 8 and 9), but the original `.docx` report still contains the unredacted values, as it was left unmodified per instructions. **It is strongly recommended that the ngrok authtoken be rotated/revoked** before this report is shared or submitted more widely. See the A2 README's "Security Note" section for full details.
+The original A2 evidence screenshots contained a **live ngrok authtoken** and the trainee's **real account email address**. These have been **redacted in the `screenshots/` copies** in this repository (see Figures 8 and 9), but the original `.pdf` report still contains the unredacted values, as it was left unmodified per instructions. **It is strongly recommended that the ngrok authtoken be rotated/revoked** before this report is shared or submitted more widely. See the A2 README's "Security Note" section for full details.
 
 ---
 
@@ -233,7 +233,7 @@ The original A2 evidence screenshots contained a **live ngrok authtoken** and th
 6. **Reviewed the authentication summary** — SPF, DKIM and DMARC all returned **PASS**.
 7. **Examined the raw `Authentication-Results` header**, generated by Google's own receiving server.
 
-Full explanations, the complete technical reasoning for why display-name spoofing survives authentication, and all 8 numbered figures are provided in [`Part-A-Social-Engineering/A3-Email-Spoofing-and-Analysis/A3-Email-Spoofing-and-Analysis-Report.docx`](./Part-A-Social-Engineering/A3-Email-Spoofing-and-Analysis/A3-Email-Spoofing-and-Analysis-Report.docx) and its dedicated [`README.md`](./Part-A-Social-Engineering/A3-Email-Spoofing-and-Analysis/README.md).
+Full explanations, the complete technical reasoning for why display-name spoofing survives authentication, and all 8 numbered figures are provided in [`Part-A-Social-Engineering/A3-Email-Spoofing-and-Analysis/A3-Email-Spoofing-and-Analysis-Report.pdf`](./Part-A-Social-Engineering/A3-Email-Spoofing-and-Analysis/A3-Email-Spoofing-and-Analysis-Report.pdf) and its dedicated [`README.md`](./Part-A-Social-Engineering/A3-Email-Spoofing-and-Analysis/README.md).
 
 ### 8.2 Results
 
@@ -266,7 +266,7 @@ This practical switches to the **defender's perspective**, using Wazuh (an open-
 5. **Triggered and confirmed three FIM events**: file added (Rule 554), file modified (Rule 550), and file deleted (Rule 553) — all detected in real time with full hash evidence.
 6. **Queried the Wazuh API** for an overall SCA score (46%, 84 passed / 97 failed / 9 invalid out of 190 checks against the CIS Distribution Independent Linux Benchmark) and inspected five individual failed checks (unused legacy filesystem drivers).
 
-Full command-by-command detail and all 24 numbered figures are provided in [`Part-A-Social-Engineering/A4-SIEM-Evidence/A4-SIEM-Evidence-Report.docx`](./Part-A-Social-Engineering/A4-SIEM-Evidence/A4-SIEM-Evidence-Report.docx) and its dedicated [`README.md`](./Part-A-Social-Engineering/A4-SIEM-Evidence/README.md).
+Full command-by-command detail and all 24 numbered figures are provided in [`Part-A-Social-Engineering/A4-SIEM-Evidence/A4-SIEM-Evidence-Report.pdf`](./Part-A-Social-Engineering/A4-SIEM-Evidence/A4-SIEM-Evidence-Report.pdf) and its dedicated [`README.md`](./Part-A-Social-Engineering/A4-SIEM-Evidence/README.md).
 
 ### 9.2 Results
 
@@ -296,7 +296,7 @@ A one-page synthesis brief sits alongside the four practicals, drawing a control
 | A3 — Spoofed (display-name) email | DMARC enforced at p=reject | Requires a full sender inventory first; fear of blocking legitimate mail (fail-open bias) |
 | A4 — Undetected intrusion | Host-based FIM/EDR feeding a 24/7-monitored SIEM/SOC | Alert volume outpaces small teams; 24/7 SOC staffing is costly and often cut first |
 
-See [`A5-Countermeasures-Brief/A5-Countermeasures-Brief.docx`](./A5-Countermeasures-Brief/A5-Countermeasures-Brief.docx) for the full brief.
+See [`A5-Countermeasures-Brief/A5-Countermeasures-Brief.pdf`](./A5-Countermeasures-Brief/A5-Countermeasures-Brief.pdf) for the full brief.
 
 ---
 

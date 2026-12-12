@@ -63,7 +63,7 @@ Assignment-Social-Engineering-Phishing-SIEM/
 └── Part-A-Social-Engineering/
     │
     ├── A1-Phishing/                        # ✅ Complete
-    │   ├── A1-Phishing-Report.docx          # Full academic report for Practical A1
+    │   ├── A1-Phishing-Report.pdf          # Full academic report for Practical A1
     │   └── screenshots/                     # Original evidence screenshots (renamed/numbered)
     │       ├── Figure-01-SET-installation-check.png
     │       ├── Figure-02-SET-main-menu.png
@@ -98,7 +98,7 @@ Assignment-Social-Engineering-Phishing-SIEM/
 9. Ran the custom server, opened the page in Firefox, and submitted the demo form.
 10. Captured terminal evidence showing the received `POST` request, the logged username, and the confirmation that no password was stored.
 
-Full explanations, command-by-command breakdowns, and all 14 numbered figures are provided in [`Part-A-Social-Engineering/A1-Phishing/A1-Phishing-Report.docx`](./Part-A-Social-Engineering/A1-Phishing/A1-Phishing-Report.docx).
+Full explanations, command-by-command breakdowns, and all 14 numbered figures are provided in [`Part-A-Social-Engineering/A1-Phishing/A1-Phishing-Report.pdf`](./Part-A-Social-Engineering/A1-Phishing/A1-Phishing-Report.pdf).
 
 ### 6.2 Results
 
