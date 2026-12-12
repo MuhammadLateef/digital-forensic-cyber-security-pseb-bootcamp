@@ -13,7 +13,7 @@
 
 This repository contains the practical work completed for the **Social Engineering, Phishing, and SIEM** lab. The assignment is organised into **Part A — Social Engineering**, which is further broken down into four individual practicals (A1–A4). Each practical focuses on a different social engineering attack technique, documented with step-by-step procedures, command explanations, screenshot evidence, and a full academic write-up.
 
-> **Status:** All four practicals — **A1 (Phishing)**, **A2 (Location Tracking)**, **A3 (Email Spoofing and Analysis)**, and **A4 (SIEM Evidence)** — are complete and fully documented in this repository. **Part A of the assignment is now finished.**
+> **Status:** All four practicals — **A1 (Phishing)**, **A2 (Location Tracking)**, **A3 (Email Spoofing and Analysis)**, and **A4 (SIEM Evidence)** — are complete and fully documented in this repository, together with **A5 (Countermeasures Brief)**, a one-page synthesis covering all four techniques. **Part A of the assignment is now finished.**
 
 All practical work in this repository was carried out in a **local, isolated lab environment** (Kali Linux, loopback address `127.0.0.1` only). No real websites, third-party services, or real user data were involved at any point.
 
@@ -74,6 +74,10 @@ All practical work in this repository was carried out in a **local, isolated lab
 Assignment-Social-Engineering-Phishing-SIEM/
 │
 ├── README.md                              # This file
+│
+├── A5-Countermeasures-Brief/               # ✅ Complete
+│   ├── README.md                           # Dedicated README for A5
+│   └── A5-Countermeasures-Brief.docx       # One-page brief covering all four techniques (A1–A4)
 │
 └── Part-A-Social-Engineering/
     │
@@ -281,15 +285,30 @@ All activity was performed on the trainee's own, authorised Kali lab host, using
 
 ---
 
-## 10. Conclusion
+## 10. A5 — Countermeasures Brief
 
-Together, these four practicals span both sides of a security engagement. Practicals A1–A3 demonstrate attacker-side social engineering techniques: **credential harvesting** through a fake login form (A1), **geolocation/device-fingerprint capture** through a fake file-sharing page combined with a public tunnel (A2), and **email display-name spoofing** that passes SPF/DKIM/DMARC despite a misleading sender name (A3). Practical A4 then switches to the defender's side, using a SIEM platform (Wazuh) to demonstrate **real-time file integrity monitoring** and **configuration-hardening assessment**. Taken together, the four practicals reinforce a consistent lesson: the techniques attackers use are often simple and accessible, which is exactly why layered defences — user awareness, permission hygiene, URL verification, credential/token hygiene, never trusting a display name alone, and continuous monitoring/auditing via a SIEM — are all necessary, complementary parts of a real security posture.
+A one-page synthesis brief sits alongside the four practicals, drawing a control and a "why it's rarely deployed" reason for each technique:
 
-This completes **Part A** of the assignment.
+| Technique | Control | Core reason it's rarely deployed |
+|---|---|---|
+| A1 — Credential harvesting page | Phishing-resistant MFA (FIDO2/WebAuthn) | Hardware-key cost, legacy app incompatibility, rollout/support overhead |
+| A2 — Location-tracking link | MDM-enforced "ask every time" geolocation + proxy blocking of tunnelling domains | Doesn't cover BYOD; blanket blocking breaks legitimate tunnelling use cases |
+| A3 — Spoofed (display-name) email | DMARC enforced at p=reject | Requires a full sender inventory first; fear of blocking legitimate mail (fail-open bias) |
+| A4 — Undetected intrusion | Host-based FIM/EDR feeding a 24/7-monitored SIEM/SOC | Alert volume outpaces small teams; 24/7 SOC staffing is costly and often cut first |
+
+See [`A5-Countermeasures-Brief/A5-Countermeasures-Brief.docx`](./A5-Countermeasures-Brief/A5-Countermeasures-Brief.docx) for the full brief.
 
 ---
 
-## 11. References
+## 11. Conclusion
+
+Together, these four practicals span both sides of a security engagement. Practicals A1–A3 demonstrate attacker-side social engineering techniques: **credential harvesting** through a fake login form (A1), **geolocation/device-fingerprint capture** through a fake file-sharing page combined with a public tunnel (A2), and **email display-name spoofing** that passes SPF/DKIM/DMARC despite a misleading sender name (A3). Practical A4 then switches to the defender's side, using a SIEM platform (Wazuh) to demonstrate **real-time file integrity monitoring** and **configuration-hardening assessment**. Taken together, the four practicals reinforce a consistent lesson: the techniques attackers use are often simple and accessible, which is exactly why layered defences — user awareness, permission hygiene, URL verification, credential/token hygiene, never trusting a display name alone, and continuous monitoring/auditing via a SIEM — are all necessary, complementary parts of a real security posture.
+
+This completes **Part A** of the assignment, including the A5 countermeasures reflection.
+
+---
+
+## 12. References
 
 **A1 — Phishing:**
 - TrustedSec, *The Social-Engineer Toolkit (SET)*, GitHub: https://github.com/trustedsec/social-engineer-toolkit
